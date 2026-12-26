@@ -3,6 +3,7 @@ import { keyActivate } from '../lib/utils';
 import Logo from './Logo';
 import InventoryView from './InventoryView';
 import { OpsSidebar, OpsHeader } from './ops/OpsShell';
+import { GovtHeader, GovtFooter } from './GovtShell';
 import RoomBoard from './ops/RoomBoard';
 import KitchenBoard from './ops/KitchenBoard';
 import CleaningBoard from './ops/CleaningBoard';
@@ -1720,7 +1721,8 @@ _Generated via Sky-Ops Center_`;
             <OpsSidebar activeTab={activeTab} onSelect={tab => goTo(tab)} onHome={() => onNavigate('shop')} />
 
             {/* Main Operational Area */}
-            <main className="p-4 md:px-10 md:py-8" style={{ flex: 1, overflowY: 'auto', minWidth: 0 }}>
+            <main id="main-content" tabIndex={-1} className="p-4 md:px-10 md:py-8" style={{ flex: 1, overflowY: 'auto', minWidth: 0, outline: 'none' }}>
+                <GovtHeader page={activeTab} onHome={() => goTo('Today')} />
                 <OpsHeader
                     title={activeTab === 'Attendance' ? 'Personnel Attendance' : activeTab === 'Today' ? 'Today' : `${activeTab} Dashboard`}
                     subtitle={new Date().toLocaleDateString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
@@ -2039,6 +2041,7 @@ _Generated via Sky-Ops Center_`;
                         onToggle={(id) => setMenuItems(prev => prev.map(m => m.id === id ? { ...m, isActive: !m.isActive } : m))} />
                 )}
 
+                <GovtFooter />
             </main>
 
             {/* Modals & Overlays Group */}

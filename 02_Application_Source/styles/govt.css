@@ -1,0 +1,214 @@
+/* Government-portal look (26-12-2026). Unlayered and loaded after ui.css, so it beats the legacy reset.
+   UX4G / GIGW 3.0 patterns: Noto Sans, solid navy, saffron accent, text-size control, owner identity,
+   WCAG 2.1 AA contrast. No National Emblem / Government of India marks (private hotel). */
+
+:root {
+  --gv-navy-900: #0f2547;
+  --gv-navy-700: #1b3a6b;
+  --gv-navy-50: #e8eef7;
+  --gv-saffron: #f47920;      /* stripes, borders, text on navy (5.5:1) */
+  --gv-saffron-ink: #b84e0a;  /* behind white text (4.9:1) */
+
+  /* shadcn tokens re-pointed: navy stays navy (status colours unchanged), gold -> saffron */
+  --ui-primary: oklch(0.355 0.085 262);          /* #1b3a6b */
+  --ui-secondary-foreground: oklch(0.355 0.085 262);
+  --ui-ring: oklch(0.7 0.17 50);
+  --ui-gold: oklch(0.7 0.17 50);                 /* saffron #f47920 */
+  --ui-accent: oklch(0.96 0.03 60);
+  --ui-accent-foreground: oklch(0.5 0.14 45);
+  --ui-chart-1: oklch(0.355 0.085 262);
+  --ui-chart-2: oklch(0.7 0.17 50);
+  --ui-sidebar: oklch(0.265 0.07 262);           /* #0f2547 */
+  --ui-sidebar-foreground: oklch(0.88 0.02 260);
+  --ui-sidebar-primary: oklch(0.74 0.16 55);
+  --ui-sidebar-primary-foreground: oklch(0.265 0.07 262);
+  --ui-sidebar-accent: oklch(0.355 0.085 262);
+  --ui-sidebar-border: oklch(0.36 0.06 262);
+  --ui-sidebar-ring: oklch(0.7 0.17 50);
+  --ui-radius: 0.375rem;
+}
+.ui { font-family: "Noto Sans", "Noto Sans Devanagari", "Inter", system-ui, sans-serif; }
+
+/* sidebar: saffron marker on the open tab */
+[data-testid="ops-sidebar"] nav button[aria-current="page"] { box-shadow: inset 4px 0 0 var(--gv-saffron); border-radius: 0 0.375rem 0.375rem 0; }
+
+/* tables in the OPS Center: register look */
+.ui thead th, .ui [data-slot="table-head"] { background: var(--gv-navy-50); color: var(--gv-navy-900); font-weight: 600; border-bottom: 2px solid var(--gv-navy-700); }
+
+/* ---------------- header ---------------- */
+.gv-header { font-family: "Noto Sans", "Noto Sans Devanagari", "Inter", system-ui, sans-serif; margin: -1rem -1rem 1rem; }
+@media (min-width: 768px) { .gv-header { margin: -2rem -2.5rem 1.5rem; } }
+.gv-strip {
+  background: var(--gv-navy-900); color: #e5eaf2; font-size: 12px; line-height: 1.25;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 5px 16px;
+}
+.gv-strip-l, .gv-strip-r { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.gv-skip { color: #fff; text-decoration: underline; font-size: 12px; }
+.gv-skip:hover, .gv-skip:focus-visible { color: #ffd2ad; }
+.gv-strip-owner, .gv-strip-date { color: #c9d3e3; }
+.gv-strip-date { margin-right: 4px; }
+button.gv-size {
+  min-width: 30px; padding: 2px 7px; border-radius: 3px; border: 1px solid #5b6f92; background: transparent;
+  color: #fff; font: 600 12px/1.25 "Noto Sans", "Inter", system-ui, sans-serif; cursor: pointer;
+}
+button.gv-size[aria-pressed="true"] { background: var(--gv-saffron-ink); border-color: var(--gv-saffron-ink); }
+button.gv-size:hover { border-color: #fff; }
+button.gv-size:focus-visible, button.gv-crumb-home:focus-visible, .gv-skip:focus-visible { outline: 2px solid #ffd2ad; outline-offset: 2px; }
+
+.gv-id {
+  background: #fff; border-bottom: 3px solid var(--gv-saffron);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 16px;
+}
+.gv-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.gv-brand > div:first-child { padding: 6px 12px !important; border-radius: 6px !important; }
+.gv-brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.gv-hi { font-family: "Noto Sans Devanagari", "Noto Sans", sans-serif; font-size: 13px; font-weight: 600; color: var(--gv-navy-700); }
+.gv-en { font-size: 17px; font-weight: 700; color: var(--gv-navy-900); letter-spacing: .03em; }
+.gv-sub { font-size: 12px; color: #4b5563; }
+.gv-crumb { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4b5563; }
+button.gv-crumb-home {
+  padding: 0; background: none; border: 0; color: var(--gv-navy-700); text-decoration: underline; cursor: pointer;
+  font: 500 13px/1.25 "Noto Sans", "Inter", system-ui, sans-serif;
+}
+.gv-crumb-sep { color: #9aa3b2; }
+.gv-crumb-page { color: #1f2937; font-weight: 600; }
+
+/* phone: keep the strip and a compact identity row */
+@media (max-width: 767px) {
+  .gv-strip-owner, .gv-strip-date, .gv-sub { display: none; }
+  .gv-id { padding: 6px 12px; }
+  .gv-brand > div:first-child { display: none !important; }
+}
+
+/* ---------------- footer ---------------- */
+.gv-footer { margin: 2rem -1rem -1rem; background: var(--gv-navy-900); color: #c9d3e3; font: 12.5px/1.5 "Noto Sans", "Inter", system-ui, sans-serif; }
+@media (min-width: 768px) { .gv-footer { margin: 2.5rem -2.5rem -2rem; } }
+.gv-footer-main { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 14px 16px; }
+.gv-footer-title { color: #fff; font-weight: 600; font-size: 13.5px; }
+.gv-footer-meta { align-self: flex-end; }
+.gv-footer-bottom { border-top: 1px solid #2a4372; text-align: center; padding: 8px 16px; font-size: 11.5px; color: #aebbd2; }
+
+/* staff stock page (no sidebar): header and footer sit at the page edges */
+.gv-page .gv-header, .gv-page .gv-footer { margin-left: 0; margin-right: 0; }
+.gv-page .gv-header { margin-top: 0; }
+.gv-page .gv-footer { margin-bottom: 0; }
+
+@media print { .gv-header, .gv-footer { display: none !important; } }
+
+/* =====================================================================
+   Guest website (ShopView home), govt-portal look (26-12-2026, Gaurav: "is website ke UI ko govt style me")
+   Plain navy / white panels, saffron accent lines, square-ish corners, Noto Sans, no glow or gradients.
+   Printed menu card and invoice are not touched.
+   ===================================================================== */
+.gv-shop { background: #f3f5f9 !important; font-family: "Noto Sans", "Noto Sans Devanagari", "Inter", system-ui, sans-serif; }
+.gv-shop .gv-header { margin: 0; }
+
+/* menu bar */
+.gv-shop .mobile-nav {
+  background: var(--gv-navy-700) !important; border-bottom: 4px solid var(--gv-saffron); box-shadow: none !important;
+  padding: 0 16px !important; min-height: 46px; position: relative; top: auto;
+}
+.gv-shop .app-title-nav { display: none !important; }
+.gv-shop .desktop-menu { margin: 0 !important; gap: 0 !important; align-self: stretch; }
+.gv-shop .desktop-menu > span {
+  color: #ffffff !important; font-size: 14.5px !important; font-weight: 500 !important; padding: 12px 18px; display: inline-flex; align-items: center;
+}
+.gv-shop .desktop-menu > span:first-child { background: var(--gv-saffron-ink); }
+.gv-shop .desktop-menu > span:hover { background: #244b85; }
+.gv-shop .desktop-menu > span:first-child:hover { background: var(--gv-saffron-ink); }
+.gv-shop .rating-badge { background: #ffffff !important; color: var(--gv-navy-900) !important; border-radius: 3px !important; }
+.gv-shop .profile-circle { background: #e8eef7 !important; color: var(--gv-navy-900) !important; }
+
+/* banner (was the dark photo hero) */
+.gv-shop .modern-hero {
+  background: var(--gv-navy-900) !important; border-radius: 6px !important; box-shadow: none !important;
+  margin: 16px !important; padding: 28px 28px !important; gap: 20px !important;
+  border-bottom: 4px solid var(--gv-saffron);
+}
+.gv-shop .modern-hero::before { display: none !important; }
+.gv-shop .hero-search-pill { border-radius: 4px !important; box-shadow: none !important; border: 1px solid #c5cedc; padding: 12px 16px !important; }
+.gv-shop .hero-promo h1 {
+  font-family: "Noto Sans", "Inter", system-ui, sans-serif !important; letter-spacing: 0 !important;
+  font-size: 2rem !important; font-weight: 700; line-height: 1.25 !important; color: #ffffff !important;
+}
+.gv-shop .hero-promo h1 span { color: #ffb47a !important; }
+.gv-shop .hero-promo h1 .hero-name { color: #ffffff !important; }
+.gv-shop .gv-hero-sub { color: #dbe3ef !important; font-size: 0.95rem; margin: 0 0 16px; font-style: normal; }
+.gv-shop .shop-now-btn {
+  background: var(--gv-saffron-ink) !important; color: #ffffff !important; border-radius: 4px !important; box-shadow: none !important;
+  font-weight: 700 !important; letter-spacing: .03em !important; padding: 11px 24px !important; min-height: 44px;
+}
+.gv-shop .shop-now-btn:hover { background: #9a4108 !important; transform: none !important; }
+.gv-shop .modern-hero .shop-now-btn + .shop-now-btn { background: transparent !important; border: 1px solid #ffffff !important; color: #ffffff !important; }
+.gv-shop .modern-menu-list .shop-now-btn[style*="transparent"] { color: var(--gv-navy-700) !important; background: #ffffff !important; border: 1px solid var(--gv-navy-700) !important; }
+
+/* notice strip */
+.gv-notice { display: flex; align-items: stretch; margin: 0 16px 16px; border: 1px solid #f3c9a4; background: #fff7f0; border-radius: 4px; overflow: hidden; font-size: 14px; color: #1f2937; }
+.gv-notice b { background: var(--gv-saffron-ink); color: #ffffff; padding: 10px 14px; font-size: 12.5px; letter-spacing: .04em; display: flex; align-items: center; }
+.gv-notice span { padding: 10px 14px; }
+
+/* section heads: navy band */
+.gv-shop .section-title-modern {
+  background: var(--gv-navy-700); color: #ffffff !important; margin: 8px 16px 0 !important; padding: 10px 16px !important;
+  border-radius: 4px 4px 0 0; font-size: 1rem !important;
+}
+.gv-shop .section-title-modern span { color: #ffffff !important; font-family: "Noto Sans", "Inter", sans-serif !important; }
+.gv-shop .section-title-modern .see-all { color: #dbe3ef !important; font-weight: 500; }
+
+/* category tiles (UMANG-style service tiles) */
+.gv-shop .modern-filters { background: #ffffff; margin: 0 16px 16px !important; padding: 14px !important; border: 1px solid #dde3ec; border-top: 0; border-radius: 0 0 4px 4px; gap: 10px !important; }
+.gv-shop .filter-chip { border-radius: 6px !important; border: 1px solid #dde3ec !important; box-shadow: none !important; }
+.gv-shop .filter-chip:hover { transform: none !important; border-color: var(--gv-navy-700) !important; }
+.gv-shop .filter-chip.active { background: var(--gv-navy-700) !important; border-color: var(--gv-navy-700) !important; box-shadow: inset 0 -3px 0 var(--gv-saffron) !important; }
+.gv-shop .filter-name { color: #1f2937 !important; font-size: 0.8rem !important; }
+.gv-shop .filter-chip.active .filter-name { color: #ffffff !important; }
+
+/* item and room cards */
+.gv-shop .modern-menu-list { margin: 0 16px; padding-top: 14px; }
+.gv-shop .modern-item-card, .gv-shop .luxury-room-card {
+  border-radius: 6px !important; border: 1px solid #dde3ec !important; box-shadow: none !important; background: #ffffff !important;
+}
+.gv-shop .modern-item-card:hover { transform: none !important; border-color: var(--gv-navy-700) !important; }
+.gv-shop .modern-item-card:hover .item-img-modern { transform: none !important; }
+.gv-shop .item-title-modern { color: var(--gv-navy-900) !important; font-family: "Noto Sans", "Inter", sans-serif !important; }
+.gv-shop .item-price { color: var(--gv-navy-900) !important; font-weight: 700 !important; }
+.gv-shop .badge-float { background: var(--gv-saffron-ink) !important; color: #ffffff !important; border-radius: 3px !important; }
+.gv-shop .add-btn-square { background: var(--gv-navy-700) !important; color: #ffffff !important; border-radius: 4px !important; box-shadow: none !important; }
+.gv-shop .add-btn-square:hover { background: var(--gv-saffron-ink) !important; transform: none !important; }
+.gv-shop .amenity-chip { border-radius: 3px !important; background: #e8eef7 !important; color: var(--gv-navy-900) !important; }
+
+/* phone bottom tabs and cart bar */
+.gv-shop .bottom-tabs { background: #ffffff !important; border-top: 1px solid #dde3ec !important; box-shadow: none !important; border-radius: 0 !important; }
+.gv-shop .nav-tab { color: #4b5563 !important; }
+.gv-shop .nav-tab.active { color: var(--gv-navy-700) !important; box-shadow: inset 0 3px 0 var(--gv-saffron); }
+.gv-shop .cart-floating-bar { background: var(--gv-navy-700) !important; border-radius: 4px !important; box-shadow: none !important; border-bottom: 3px solid var(--gv-saffron); }
+
+/* footer: navy, owner identity */
+.gv-shop .app-business-footer { background: var(--gv-navy-900) !important; color: #c9d3e3 !important; border-top: 4px solid var(--gv-saffron) !important; margin-top: 24px !important; }
+.gv-shop .app-business-footer * { color: #c9d3e3 !important; border-color: #2a4372 !important; }
+.gv-shop .app-business-footer > div:first-child { color: #ffffff !important; }
+.gv-shop .app-business-footer a { color: #ffd2ad !important; text-decoration: underline !important; }
+.gv-shop .gv-owner-line { margin-top: 14px; font-size: 0.75rem; color: #aebbd2 !important; }
+
+@media (max-width: 767px) {
+  .gv-shop .modern-hero { margin: 12px !important; padding: 20px 16px !important; }
+  .gv-shop .hero-promo h1 { font-size: 1.6rem !important; }
+  .gv-notice, .gv-shop .section-title-modern, .gv-shop .modern-filters, .gv-shop .modern-menu-list { margin-left: 12px !important; margin-right: 12px !important; }
+}
+
+/* index.css sets these with !important inside the legacy layer; an !important rule in an earlier layer (base) is the
+   only thing that beats it, so the desktop overrides for the guest website live here. */
+@layer base {
+  @media (min-width: 1024px) {
+    .gv-shop .modern-hero { margin: 16px !important; border-radius: 6px !important; padding: 32px 40px !important; }
+    .gv-shop .hero-promo h1 { font-size: 2.5rem !important; }
+    .gv-shop .modern-menu-list {
+      gap: 16px !important; padding: 16px 16px 110px !important; margin: 0 16px !important; max-width: none !important;
+      background: #ffffff; border: 1px solid #dde3ec; border-top: 0; border-radius: 0 0 4px 4px;
+    }
+    .gv-shop .modern-item-card { border-radius: 6px !important; min-height: 0 !important; }
+    .gv-shop .item-img-wrapper { width: 160px !important; height: 160px !important; }
+    .gv-shop .cart-floating-bar { right: 24px !important; bottom: 24px !important; }
+  }
+  @media (min-width: 1280px) { .gv-shop .modern-menu-list { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+}

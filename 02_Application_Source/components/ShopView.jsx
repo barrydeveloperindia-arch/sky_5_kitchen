@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { GovtHeader } from './GovtShell';
 import { keyActivate } from '../lib/utils';
 import { rooms as seedRooms } from '../data/rooms';
 import { ambiance } from '../data/ambiance';
@@ -759,9 +760,10 @@ function ShopView({ onNavigate, onPlaceOrder, menuItems, liveRooms }) {
     }
 
     return (
-        <div className="mobile-app-container">
+        <div className="mobile-app-container gv-page gv-shop">
+            <GovtHeader section="Guest Services" />
             {/* 1. Header Row */}
-            <nav className="mobile-nav">
+            <nav className="mobile-nav" aria-label="Main menu">
                 <div className="app-title-nav" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <Logo size={40} />
                     <span className="nav-hotel-name" style={{ fontSize: '1.4rem', fontWeight: '800', letterSpacing: '1px' }}>Hotel Sky 5</span>
@@ -820,8 +822,8 @@ function ShopView({ onNavigate, onPlaceOrder, menuItems, liveRooms }) {
 
                 <div className="hero-promo">
                     <div className="hero-promo-text">
-                        <h1 style={{ fontFamily: 'Cinzel, serif', letterSpacing: '4px' }}>Smart Stay.<br /><span>True Comfort.</span><br /><span className="hero-name">Hotel Sky 5</span></h1>
-                        <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem', marginBottom: '15px', fontStyle: 'italic' }}>
+                        <h1>Smart Stay.<br /><span>True Comfort.</span><br /><span className="hero-name">Hotel Sky 5</span></h1>
+                        <p className="gv-hero-sub">
                             Your premium 5-star signature property in the heart of Panchkula.
                         </p>
                         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -834,6 +836,8 @@ function ShopView({ onNavigate, onPlaceOrder, menuItems, liveRooms }) {
                     </div>
                 </div>
             </div>
+
+            <div className="gv-notice" role="note"><b>NOTICE</b><span>Check-in 12:00 PM · Check-out 11:00 AM · Food for in-house guests can be charged to the room.</span></div>
 
             {/* 3. Categories (Horizontal Scroll) */}
             <div className="section-title-modern">
@@ -1050,6 +1054,7 @@ function ShopView({ onNavigate, onPlaceOrder, menuItems, liveRooms }) {
                         <div>11:00 AM</div>
                     </div>
                 </div>
+                <div className="gv-owner-line">Content owned and managed by Hotel Sky 5 · © {new Date().getFullYear()}</div>
             </footer>
 
             {/* Toast Notification */}

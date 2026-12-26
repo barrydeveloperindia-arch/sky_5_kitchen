@@ -46,3 +46,4 @@ playwright-report
 
 # local backups of live data (staff phones etc.), never commit
 07_System_Snapshots/
+deploy_live_log.txt
